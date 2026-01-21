@@ -17,11 +17,11 @@ The application is structured for simplicity and extensibility:
 - Python 3.10+ (Developed for Python 3.14 compatibility)
 - `PySide6`
 - `pyinstaller` (for building the executable)
+- `winshell` & `pypiwin32` (for installer creation)
 
-## Setup & Running
+## Setup & Running (For Developers)
 
 1. **Install Dependencies**:
-   Open a terminal in this folder and run:
    ```powershell
    pip install -r requirements.txt
    ```
@@ -31,51 +31,42 @@ The application is structured for simplicity and extensibility:
    python main.py
    ```
 
-3. **Usage**:
-   - The app runs in the System Tray (Icon in the bottom-right taskbar).
-   - **Main Window**: Double-click the tray icon or selecting "Open Today's Log" to view and edit entries.
-   - **Adding Entries**: Click "Add New Entry" from the tray or wait for the hourly prompt.
-   - **Hourly Prompt**: Every hour (configurable in `config.py`), you'll be nudged to log your work.
+## Branding & Distribution
 
-## Building for Distribution (.exe)
+We provide a **1-Click GUI Installer** for easy distribution to the team.
 
-To share this app with your team without them needing Python installed, you can build a standalone executable.
+### Building the Installer
 
-1.  Run the build script:
-    Double-click `build_exe.bat` or run:
-    ```powershell
-    python -m PyInstaller --noconfirm --onefile --windowed --name "DailyWorkLogger" main.py
-    ```
+1.  **Run the Build Script**:
+    Double-click `build_exe.bat`.
+    
+    This script performs two steps:
+    1. Compiles the main application (`DailyWorkLogger.exe`).
+    2. Bundles it into a single-file installer (`DailyWorkLogger_Installer.exe`).
 
-2.  **Locate the Exe**:
-    Go to the `dist` folder. You will find `DailyWorkLogger.exe`.
+2.  **Locate the Installer**:
+    Go to the `dist` folder.
+    You will find **`DailyWorkLogger_Installer.exe`**.
 
 3.  **Share**:
-    Send this `.exe` file to your team. They can run it directly.
+    Send `DailyWorkLogger_Installer.exe` to your team.
+    
+    **What the Installer Does**:
+    - Installs the app to `%LOCALAPPDATA%\DailyWorkLogger`.
+    - Creates a **Desktop Shortcut**.
+    - Creates a **Startup Shortcut** (auto-start on login).
 
-## How to Create a Release on GitHub
+## Creating a Release on GitHub
 
-1.  **Commit & Push**: Ensure your code is pushed to your GitHub repository.
-2.  **Build**: Run the build step above to generate the `.exe`.
-3.  **Zip (Optional)**: Right-click `DailyWorkLogger.exe` in the `dist` folder and compress it to a `.zip` file (e.g., `DailyWorkLogger_v1.0.zip`).
-4.  **Create Release**:
+1.  **Commit & Push**: Ensure your code is pushed.
+2.  **Build**: Run `build_exe.bat`.
+3.  **Create Release**:
     - Go to your repository on GitHub.
-    - Click **Releases** on the right sidebar (or go to `https://github.com/username/repo/releases`).
-    - Click **Draft a new release**.
-    - **Choose a tag**: Create a new tag (e.g., `v1.0.0`).
-    - **Release title**: "Initial Release" or similar.
-    - **Description**: Add a description of what's included.
-    - **Attach binaries**: Drag and drop your `.exe` or `.zip` file into the box at the bottom.
+    - Click **Releases** -> **Draft a new release**.
+    - **Tag**: `v1.0`.
+    - **Title**: "v1.0 - Initial Release".
+    - **Files**: Upload `dist\DailyWorkLogger_Installer.exe`.
     - Click **Publish release**.
-
-## How to Run on Windows Startup
-
-To have this app launch automatically when you log in:
-
-1. Press `Win + R` on your keyboard.
-2. Type `shell:startup` and press Enter. This opens your user's Startup folder.
-3. Create a shortcut to `main.py` (or the generated `.exe`) -> Right-click -> Create Shortcut.
-4. Move this shortcut into the Startup folder you opened in step 2.
 
 ## Configuration
 
