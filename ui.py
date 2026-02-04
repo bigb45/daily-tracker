@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                                QPushButton, QSystemTrayIcon, QMenu, QDialog, 
                                QSplitter, QMessageBox)
 from PySide6.QtCore import Qt, QTimer, Signal, Slot, QTime
-from PySide6.QtGui import QIcon, QAction
+from PySide6.QtGui import QIcon, QAction, QClipboard
 import config
 from storage import LogStorage
 
@@ -193,6 +193,10 @@ class TrayManager:
         add_action.triggered.connect(self.prompt_entry)
         self.menu.addAction(add_action)
         
+        copy_action = QAction("Copy Formatted Daily Log", self.menu)
+        copy_action.triggered.connect(self.copy_formatted_log)
+        self.menu.addAction(copy_action)
+        
         self.pause_action = QAction("Pause Prompts", self.menu)
         self.pause_action.setCheckable(True)
         self.pause_action.triggered.connect(self.toggle_pause)
@@ -232,6 +236,40 @@ class TrayManager:
             if text:
                 self.storage.append_entry(text)
                 self.main_window.refresh_entries()
+
+    def copy_formatted_log(self):
+        """Formats all entries as a bulleted list and copies to clipboard."""
+        entries = self.storage.read_entries()
+        
+        if not entries:
+            self.tray_icon.showMessage(
+                "Daily Log",
+                "No entries found for today.",
+                QSystemTrayIcon.Information,
+                3000
+            )
+            return
+        
+        # Format as markdown bulleted list
+        formatted_lines = []
+        for entry in entries:
+            # Clean up the content - replace newlines with spaces for single-line bullets
+            content = entry['content'].replace('\n', ' ').strip()
+            formatted_lines.append(f"* {content}")
+        
+        formatted_text = '\n'.join(formatted_lines)
+        
+        # Copy to clipboard
+        clipboard = QApplication.clipboard()
+        clipboard.setText(formatted_text)
+        
+        # Show confirmation
+        self.tray_icon.showMessage(
+            "Daily Log Copied",
+            f"Copied {len(entries)} entries to clipboard.",
+            QSystemTrayIcon.Information,
+            3000
+        )
 
     def on_timer_tick(self):
         """Called every interval."""

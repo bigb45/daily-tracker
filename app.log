@@ -34,3 +34,4 @@
 2026-01-19 10:51:41,801 - INFO - icon.png not found or invalid. Generating fallback icon.
 2026-01-19 10:51:41,813 - INFO - Starting silently in tray.
 2026-01-19 10:51:41,813 - INFO - Entering event loop...
+2026-01-21 10:20:50,082 - INFO - Event loop exited with code: 0
